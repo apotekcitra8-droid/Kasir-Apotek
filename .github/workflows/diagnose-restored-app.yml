@@ -1,0 +1,29 @@
+name: Diagnose restored app HTML
+on:
+  push:
+    branches:
+      - restore/complete-old-app-before-mutasi
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node reconstruct.mjs
+      - name: Inspect generated HTML safely
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const h=readFileSync('dist/index.html','utf8');
+          console.log('HTML_LENGTH',h.length);
+          console.log('TITLE',(h.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)||[])[1]||'(missing)');
+          console.log('BODY_OPEN',h.match(/<body[^>]*>/i)?.[0]||'(missing)');
+          console.log('SCRIPT_TAGS');
+          for(const m of h.matchAll(/<script\\b[^>]*>/gi)) console.log(m[0].slice(0,500));
+          console.log('EXTERNAL_STYLES');
+          for(const m of h.matchAll(/<link\\b[^>]*>/gi)) console.log(m[0].slice(0,300));
+          console.log('BODY_TEXT', (h.match(/<body[^>]*>([\\s\\S]*?)<\\/body>/i)||[])[1]?.replace(/<script[\\s\\S]*?<\\/script>/gi,'[SCRIPT]').replace(/<style[\\s\\S]*?<\\/style>/gi,'[STYLE]').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,2000) || '(empty)');
+          console.log('TAIL',h.slice(-2000));
+          NODE
