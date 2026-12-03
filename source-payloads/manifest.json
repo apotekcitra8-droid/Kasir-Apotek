@@ -410,6 +410,14 @@
       "created_at": "2026-12-03",
       "payload_file": "source-payloads/patch-54-v51.json",
       "payload_chars": 0
+    },
+    {
+      "id": 55,
+      "kind": "patch",
+      "version": "v52",
+      "created_at": "2026-12-03",
+      "payload_file": "source-payloads/patch-55-v52.json",
+      "payload_chars": 1286
     }
   ]
 }
