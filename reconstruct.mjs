@@ -11,13 +11,6 @@ for (const item of manifest.versions.filter(v => v.kind === "patch").sort((a,b) 
   const patch = JSON.parse(readFileSync(join(root, item.payload_file), "utf8"));
   for (let i = 0; i < patch.length; i++) {
     const { o, n } = patch[i];
-    if (o === "__APPEND_BEFORE_BODY_CLOSE__") {
-      const at = html.toLowerCase().lastIndexOf("</body>");
-      if (at < 0) throw new Error(`${item.version} (row ${item.id}) patch #${i+1}: closing body tag not found; stopped without writing output.`);
-      html = html.slice(0, at) + n + html.slice(at);
-      applied++;
-      continue;
-    }
     const occurrences = html.split(o).length - 1;
     if (occurrences !== 1) {
       throw new Error(`${item.version} (row ${item.id}) patch #${i+1}: expected one match, found ${occurrences}; stopped without writing output.`);
