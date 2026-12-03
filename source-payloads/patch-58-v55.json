@@ -1,0 +1,6 @@
+[
+  {
+    "o": "<button data-kms>📊 Laporan Mutasi Stok Obat</button>",
+    "n": "<button type=\"button\" data-kms onclick=\"window.__openKasirMutasiStok&&window.__openKasirMutasiStok()\">📊 Laporan Mutasi Stok Obat</button>"
+  }
+]
