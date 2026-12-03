@@ -1,0 +1,18 @@
+[
+  {
+    "o": "<button data-kms>📊 Laporan Mutasi Stok Obat</button>",
+    "n": "<a href=\"#kasirMutasiStokModal\" style=\"display:block;padding:10px 12px;color:inherit;text-decoration:none\">📊 Laporan Mutasi Stok Obat</a>"
+  },
+  {
+    "o": "const btn = document.createElement(\"button\");\n  btn.type = \"button\"; btn.textContent = \"📊 Mutasi Stok\";",
+    "n": "const btn = document.createElement(\"a\");\n  btn.href = \"#kasirMutasiStokModal\"; btn.textContent = \"📊 Mutasi Stok\"; btn.style.textDecoration = \"none\";"
+  },
+  {
+    "o": "modal.style.cssText = \"display:none;position:fixed;inset:0;z-index:1000000;background:#0009;padding:12px;box-sizing:border-box;overflow:auto\";",
+    "n": "modal.style.cssText = \"display:none;position:fixed;inset:0;z-index:1000000;background:#0009;padding:12px;box-sizing:border-box;overflow:auto\";\n  const openStyle=document.createElement(\"style\"); openStyle.textContent=\"#kasirMutasiStokModal:target{display:block!important}\"; document.head.appendChild(openStyle);"
+  },
+  {
+    "o": "<button type=\"button\" id=\"kmsClose\">Tutup ✕</button>",
+    "n": "<a href=\"#\" id=\"kmsClose\" style=\"display:inline-block;padding:8px 12px;border:1px solid #cbd5e1;border-radius:7px;color:#17202a;text-decoration:none\">Tutup ✕</a>"
+  }
+]
