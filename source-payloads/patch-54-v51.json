@@ -1,0 +1,6 @@
+[
+  {
+    "o": "document.body.append(btn,modal); window.__openKasirMutasiStok=()=>{modal.style.display=\"block\";};",
+    "n": "btn.dataset.kms=\"\"; document.body.append(btn,modal); window.__openKasirMutasiStok=()=>{modal.style.display=\"block\";}; document.addEventListener(\"click\",e=>{const t=e.target.closest?.(\"[data-kms]\");if(t){e.preventDefault();e.stopImmediatePropagation();modal.style.display=\"block\";}},true);"
+  }
+]
