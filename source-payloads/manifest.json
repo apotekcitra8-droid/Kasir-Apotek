@@ -346,6 +346,14 @@
       "created_at": "2026-12-03",
       "payload_file": "source-payloads/patch-48-v45.json",
       "payload_chars": 13248
+    },
+    {
+      "id": 49,
+      "kind": "patch",
+      "version": "v46-laba-rugi-fix",
+      "created_at": "2026-12-04",
+      "payload_chars": 423,
+      "payload_file": "source-payloads/patch-49-laba-rugi-fix.json"
     }
   ]
 }
