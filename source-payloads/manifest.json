@@ -466,6 +466,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-61-rencana-order-14-hari.json",
       "payload_chars": 700
+    },
+    {
+      "id": 62,
+      "kind": "patch",
+      "version": "v59-rencana-order-rumus-rop",
+      "created_at": "2026-12-05",
+      "payload_file": "source-payloads/patch-62-rencana-order-rumus-rop.json",
+      "payload_chars": 775
     }
   ]
 }
