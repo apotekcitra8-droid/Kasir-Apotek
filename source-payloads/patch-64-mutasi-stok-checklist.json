@@ -1,7 +1,7 @@
 [
   {
     "o": "<th style=\"padding:8px;border:1px solid #d5dde6\">Stok akhir</th></tr>",
-    "n": "<th style=\"padding:8px;border:1px solid #d5dde6\">Stok akhir</th><th style=\"padding:8px;border:1px solid #d5dde6\">Pemeriksaan</th></tr>"
+    "n": "<th style=\"padding:8px;border:1px solid #d5dde6\">Stok akhir</th><th style=\"padding:8px;border:1px solid #d5dde6\">Pemeriksaan</th><th style=\"padding:8px;border:1px solid #d5dde6\">Tanggal pemeriksaan</th></tr>"
   },
   {
     "o": "  let lastRows=[];",
@@ -17,7 +17,7 @@
   },
   {
     "o": "+fmt(r.closing)+'</td></tr>')",
-    "n": "+fmt(r.closing)+'</td><td style=\"padding:7px;border:1px solid #e2e8f0\"><button type=\"button\" data-stock-check=\"ok\" data-pid=\"'+r.id+'\" style=\"padding:6px 10px;margin-right:4px;border:0;border-radius:6px;background:'+(r.check&&r.check.date===dateNow()&&r.check.status===\"ok\"?\"#166534\":\"#dcfce7\")+ ';color:#166534\">✓</button><button type=\"button\" data-stock-check=\"bad\" data-pid=\"'+r.id+'\" style=\"padding:6px 10px;border:0;border-radius:6px;background:'+(r.check&&r.check.date===dateNow()&&r.check.status===\"bad\"?\"#b91c1c\":\"#fee2e2\")+ ';color:#991b1b\">✕</button><small style=\"margin-left:4px\">'+(r.check&&r.check.date===dateNow()?(r.check.status===\"ok\"?\"Cocok\":\"Selisih\"):\"Belum dicek\")+'</small></td></tr>')"
+    "n": "+fmt(r.closing)+'</td><td style=\"padding:7px;border:1px solid #e2e8f0\"><button type=\"button\" data-stock-check=\"ok\" data-pid=\"'+r.id+'\" style=\"padding:6px 10px;margin-right:4px;border:0;border-radius:6px;background:'+(r.check&&r.check.date===dateNow()&&r.check.status===\"ok\"?\"#166534\":\"#dcfce7\")+ ';color:#166534\">✓</button><button type=\"button\" data-stock-check=\"bad\" data-pid=\"'+r.id+'\" style=\"padding:6px 10px;border:0;border-radius:6px;background:'+(r.check&&r.check.date===dateNow()&&r.check.status===\"bad\"?\"#b91c1c\":\"#fee2e2\")+ ';color:#991b1b\">✕</button><small style=\"margin-left:4px\">'+(r.check?(r.check.status===\"ok\"?\"Cocok\":\"Selisih\"):\"Belum dicek\")+'</small></td><td style=\"padding:7px;border:1px solid #e2e8f0\">'+(r.check&&r.check.date?new Date(r.check.date+\"T00:00:00\").toLocaleDateString(\"id-ID\",{day:\"numeric\",month:\"short\",year:\"numeric\"}):\"-\")+'</td></tr>')"
   },
   {
     "o": "  btn.addEventListener(\"click\",()=>{modal.style.display=\"block\";});",
