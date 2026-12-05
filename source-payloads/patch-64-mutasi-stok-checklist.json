@@ -1,0 +1,26 @@
+[
+  {
+    "o": "<th style=\"padding:8px;border:1px solid #d5dde6\">Stok akhir</th></tr>",
+    "n": "<th style=\"padding:8px;border:1px solid #d5dde6\">Stok akhir</th><th style=\"padding:8px;border:1px solid #d5dde6\">Pemeriksaan</th></tr>"
+  },
+  {
+    "o": "  let lastRows=[];",
+    "n": "  let lastRows=[]; let checkByProduct={};\n  async function saveCheck(pid,status){const token=authToken();if(!token)throw new Error(\"Silakan masuk terlebih dahulu.\");const checkedAt=new Date().toISOString();const day=dateNow();const payload={path:day+\"-\"+pid+\"-\"+Date.now(),col:\"stock_checks\",data:{pid:String(pid),status,date:day,checkedAt,source:\"mutasi-stok\"}};const res=await fetch(projectUrl+\"/rest/v1/docs\",{method:\"POST\",headers:{apikey:publishableKey,Authorization:\"Bearer \"+token,\"Content-Type\":\"application/json\",Prefer:\"return=minimal\"},body:JSON.stringify(payload)});if(!res.ok)throw new Error(\"Tidak dapat menyimpan status pemeriksaan (\"+res.status+\").\");checkByProduct[String(pid)]={pid:String(pid),status,date:day,checkedAt};}"
+  },
+  {
+    "o": "const [products, purchases, sales]=await Promise.all([readDocs(\"products\",token),readDocs(\"purchases\",token),readDocs(\"tx\",token)]);",
+    "n": "const [products, purchases, sales, checks]=await Promise.all([readDocs(\"products\",token),readDocs(\"purchases\",token),readDocs(\"tx\",token),readDocs(\"stock_checks\",token)]);checkByProduct={};for(const c of checks){const id=String(c.pid||\"\");if(!id)continue;const prev=checkByProduct[id];if(!prev||String(c.checkedAt||\"\")>String(prev.checkedAt||\"\"))checkByProduct[id]=c;}"
+  },
+  {
+    "o": "rows.push({id,name,unit:String(p.unit||p.satuan||\"-\"),opening,inbound:m.inRange,outbound:m.outRange,closing,hasMovement:m.inRange!==0||m.outRange!==0});",
+    "n": "rows.push({id,name,unit:String(p.unit||p.satuan||\"-\"),opening,inbound:m.inRange,outbound:m.outRange,closing,hasMovement:m.inRange!==0||m.outRange!==0,check:checkByProduct[id]||null});"
+  },
+  {
+    "o": "+fmt(r.closing)+'</td></tr>')",
+    "n": "+fmt(r.closing)+'</td><td style=\"padding:7px;border:1px solid #e2e8f0\"><button type=\"button\" data-stock-check=\"ok\" data-pid=\"'+r.id+'\" style=\"padding:6px 10px;margin-right:4px;border:0;border-radius:6px;background:'+(r.check&&r.check.date===dateNow()&&r.check.status===\"ok\"?\"#166534\":\"#dcfce7\")+ ';color:#166534\">✓</button><button type=\"button\" data-stock-check=\"bad\" data-pid=\"'+r.id+'\" style=\"padding:6px 10px;border:0;border-radius:6px;background:'+(r.check&&r.check.date===dateNow()&&r.check.status===\"bad\"?\"#b91c1c\":\"#fee2e2\")+ ';color:#991b1b\">✕</button><small style=\"margin-left:4px\">'+(r.check&&r.check.date===dateNow()?(r.check.status===\"ok\"?\"Cocok\":\"Selisih\"):\"Belum dicek\")+'</small></td></tr>')"
+  },
+  {
+    "o": "  btn.addEventListener(\"click\",()=>{modal.style.display=\"block\";});",
+    "n": "  el(\"kmsRows\").addEventListener(\"click\",async e=>{const b=e.target.closest(\"button[data-stock-check]\");if(!b)return;const pid=b.getAttribute(\"data-pid\"),status=b.getAttribute(\"data-stock-check\");b.disabled=true;try{await saveCheck(pid,status);await load();}catch(err){el(\"kmsStatus\").textContent=\"Gagal menyimpan pemeriksaan: \"+(err.message||err);}finally{b.disabled=false;}});\n  btn.addEventListener(\"click\",()=>{modal.style.display=\"block\";});"
+  }
+]
