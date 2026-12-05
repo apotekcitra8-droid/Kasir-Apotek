@@ -505,7 +505,7 @@
       "version": "v63-mutasi-stok-opname-harian-tanggal",
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-66-mutasi-stok-opname-harian.json",
-      "payload_chars": 5993
+      "payload_chars": 5989
     }
   ]
 }
