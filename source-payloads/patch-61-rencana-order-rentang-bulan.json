@@ -22,5 +22,9 @@
   {
     "o": "return {id,name,stock,monthly,sold,avg,buffer,need,buy:Math.max(0,Number(x.buy)||0)}",
     "n": "return {id,name,stock,monthly,sold,avg,avgDaily,buffer,rop,pending,need,buy:Math.max(0,Number(x.buy)||0)}"
+  },
+  {
+    "o": "const monthKeys=[];for(let z=0;z<3;z++){const q=new Date(start);q.setMonth(q.getMonth()+z);monthKeys.push(q.toISOString().slice(0,7))}",
+    "n": "const monthKeys=[];for(let z=0;z<rangeMonths;z++){const q=new Date(Date.UTC(fy,fm-1+z,1));monthKeys.push(q.toISOString().slice(0,7))}"
   }
 ]
