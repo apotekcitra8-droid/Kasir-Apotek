@@ -513,7 +513,7 @@
       "version": "v64-mutasi-stok-rentang-tanggal",
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-67-mutasi-stok-terhubung-rentang.json",
-      "payload_chars": 2990
+      "payload_chars": 2632
     }
   ]
 }
