@@ -6,5 +6,17 @@
   {
     "o": "const month=ov.querySelector(\"#obMonth\").value;if(!/^\\d{4}-\\d{2}$/.test(month))throw Error(\"Pilih bulan acuan terlebih dahulu.\");const months=Number(ov.querySelector(\"#obMonths\").value),safe=ov.querySelector(\"#obSafety\").checked;const start=new Date(month+\"-01T00:00:00\");start.setMonth(start.getMonth()-2);const end=new Date(month+\"-01T00:00:00\");end.setMonth(end.getMonth()+1);end.setDate(0);end.setHours(23,59,59,999);",
     "n": "const fromMonth=ov.querySelector(\"#obFrom\").value,toMonth=ov.querySelector(\"#obTo\").value;if(!/^\\d{4}-\\d{2}$/.test(fromMonth)||!/^\\d{4}-\\d{2}$/.test(toMonth)||fromMonth>toMonth)throw Error(\"Pilih rentang Dari–Sampai yang benar.\");const month=toMonth,months=Number(ov.querySelector(\"#obMonths\").value),safe=ov.querySelector(\"#obSafety\").checked;const [fy,fm]=fromMonth.split(\"-\").map(Number),[ty,tm]=toMonth.split(\"-\").map(Number);const start=new Date(fy,fm-1,1),endExclusive=new Date(ty,tm,1),days=Math.max(1,Math.round((endExclusive-start)/86400000)),rangeMonths=(ty-fy)*12+tm-fm+1;"
+  },
+  {
+    "o": "return {id,name,stock,monthly,sold,avg,buffer,need,buy:Math.max(0,Number(x.buy)||0)}",
+    "n": "return {id,name,stock,monthly,sold,avg,avgDaily,buffer,rop,pending,need,buy:Math.max(0,Number(x.buy)||0)}"
+  },
+  {
+    "o": "Total 3 bln</th>",
+    "n": "Total periode</th>"
+  },
+  {
+    "o": "Terjual 3 bln</th>",
+    "n": "Total terjual</th>"
   }
 ]
