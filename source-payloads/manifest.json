@@ -466,6 +466,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-61-rencana-order-rentang-bulan.json",
       "payload_chars": 2328
+    },
+    {
+      "id": 62,
+      "kind": "patch",
+      "version": "v59-rencana-order-filter-rentang",
+      "created_at": "2026-12-05",
+      "payload_file": "source-payloads/patch-62-rencana-order-filter-rentang.json",
+      "payload_chars": 389
     }
   ]
 }
