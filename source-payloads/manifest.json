@@ -506,6 +506,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-66-mutasi-stok-opname-harian.json",
       "payload_chars": 5989
+    },
+    {
+      "id": 67,
+      "kind": "patch",
+      "version": "v64-mutasi-stok-rentang-tanggal",
+      "created_at": "2026-12-05",
+      "payload_file": "source-payloads/patch-67-mutasi-stok-terhubung-rentang.json",
+      "payload_chars": 2990
     }
   ]
 }
