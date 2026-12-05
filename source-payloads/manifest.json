@@ -489,7 +489,7 @@
       "version": "v61-mutasi-stok-checklist",
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-64-mutasi-stok-checklist.json",
-      "payload_chars": 0
+      "payload_chars": 3626
     },
     {
       "id": 65,
@@ -497,7 +497,7 @@
       "version": "v62-mutasi-stok-excel-checklist",
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-65-mutasi-stok-excel-checklist.json",
-      "payload_chars": 3261
+      "payload_chars": 3416
     }
   ]
 }
