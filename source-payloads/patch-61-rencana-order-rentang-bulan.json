@@ -18,5 +18,9 @@
   {
     "o": "Terjual 3 bln</th>",
     "n": "Total terjual</th>"
+  },
+  {
+    "o": "return {id,name,stock,monthly,sold,avg,buffer,need,buy:Math.max(0,Number(x.buy)||0)}",
+    "n": "return {id,name,stock,monthly,sold,avg,avgDaily,buffer,rop,pending,need,buy:Math.max(0,Number(x.buy)||0)}"
   }
 ]
