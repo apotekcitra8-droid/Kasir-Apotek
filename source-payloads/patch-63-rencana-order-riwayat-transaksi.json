@@ -1,0 +1,6 @@
+[
+  {
+    "o": "const monthKeys=[];const [selectedYear,selectedMonth]=String(month).split(\"-\").map(Number);for(let z=0;z<3;z++){const q=new Date(Date.UTC(selectedYear,selectedMonth-3+z,1));monthKeys.push(q.toISOString().slice(0,7))}const sales={};for(const rec of tx){const d=rec.data||{};if(!d.date)continue;const dt=new Date(d.date+\"T12:00:00\");if(isNaN(dt)||dt<start||dt>end)continue;const mk=String(d.date).slice(0,7);for(const it of (Array.isArray(d.items)?d.items:[])){const id=String(it.pid??it.id??\"\");if(!id)continue;sales[id]=sales[id]||{};sales[id][mk]=(sales[id][mk]||0)+Math.max(0,Number(it.qty)||0)}}",
+    "n": "const monthKeys=Array.from({length:rangeMonths},(_,i)=>{const q=new Date(fy,fm-1+i,1);return q.getFullYear()+\"-\"+String(q.getMonth()+1).padStart(2,\"0\")});const sales={};for(const rec of tx){const d=rec.data||{};if(!d.date)continue;const mk=String(d.date).slice(0,7);if(!/^\\\\d{4}-\\\\d{2}$/.test(mk)||mk<fromMonth||mk>toMonth)continue;for(const it of (Array.isArray(d.items)?d.items:[])){const id=String(it.pid??it.id??\"\");if(!id)continue;sales[id]=sales[id]||{};sales[id][mk]=(sales[id][mk]||0)+Math.max(0,Number(it.qty)||0)}}"
+  }
+]
