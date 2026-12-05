@@ -458,6 +458,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-60-laba-rugi-fix.json",
       "payload_chars": 443
+    },
+    {
+      "id": 61,
+      "kind": "patch",
+      "version": "v58-rencana-order-14-hari",
+      "created_at": "2026-12-05",
+      "payload_file": "source-payloads/patch-61-rencana-order-14-hari.json",
+      "payload_chars": 808
     }
   ]
 }
