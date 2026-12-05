@@ -14,5 +14,17 @@
   {
     "o": "buffer=safe&&monthSold>0?Math.max(Math.min(min,Math.ceil(avg*months*.25)||1),Math.ceil(avg*.25),1):0,need=monthSold>0?Math.max(0,Math.ceil(avg*months+buffer-stock)):0",
     "n": "buffer=safe&&sold>0?Math.ceil(avg/30*14):0,need=sold>0?Math.max(0,Math.ceil(avg*months+buffer-stock)):0"
+  },
+  {
+    "o": "Total 3 bln</th>",
+    "n": "Total 2 bln</th>"
+  },
+  {
+    "o": "Terjual 3 bln</th>",
+    "n": "Terjual 2 bln</th>"
+  },
+  {
+    "o": "dari 3 bulan yang diperiksa",
+    "n": "dari 2 bulan yang diperiksa"
   }
 ]
