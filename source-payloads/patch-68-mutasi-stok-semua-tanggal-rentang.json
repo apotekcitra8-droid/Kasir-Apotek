@@ -1,0 +1,6 @@
+[
+  {
+    "o": "const availableDates=[...new Set(checks.map(c=>String(c.date||\"\").slice(0,10)).filter(d=>d&&d>=from&&d<=to))].sort();",
+    "n": "const availableDates=[];for(let day=new Date(from+\"T00:00:00Z\"),end=new Date(to+\"T00:00:00Z\");day<=end;day.setUTCDate(day.getUTCDate()+1))availableDates.push(day.toISOString().slice(0,10));"
+  }
+]
