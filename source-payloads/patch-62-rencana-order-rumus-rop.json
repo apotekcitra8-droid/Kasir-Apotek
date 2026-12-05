@@ -1,0 +1,18 @@
+[
+  {
+    "o": "for(let z=0;z<2;z++){const q=new Date(Date.UTC(selectedYear,selectedMonth-2+z,1))",
+    "n": "for(let z=0;z<3;z++){const q=new Date(Date.UTC(selectedYear,selectedMonth-3+z,1))"
+  },
+  {
+    "o": "avg=sold/2",
+    "n": "avg=sold/90"
+  },
+  {
+    "o": "buffer=safe&&sold>0?Math.ceil(avg/30*14):0,need=sold>0?Math.max(0,Math.ceil(avg*months+buffer-stock)):0",
+    "n": "buffer=safe?Math.ceil(avg*14):0,leadTime=14,targetDays=months*30,rop=Math.ceil(avg*leadTime+buffer),pending=Math.max(0,Number(x.pendingOrder??x.onOrder??x.orderedQty??0)),need=Math.max(0,Math.ceil(avg*(leadTime+targetDays)+buffer-stock-pending))"
+  },
+  {
+    "o": "return {id,name,stock,sold,avg,buffer,need,buy:",
+    "n": "return {id,name,stock,sold,avg,buffer,rop,pending,need,buy:"
+  }
+]
