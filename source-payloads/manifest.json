@@ -497,7 +497,7 @@
       "version": "v62-mutasi-stok-excel-checklist",
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-65-mutasi-stok-excel-checklist.json",
-      "payload_chars": 3242
+      "payload_chars": 3110
     }
   ]
 }
