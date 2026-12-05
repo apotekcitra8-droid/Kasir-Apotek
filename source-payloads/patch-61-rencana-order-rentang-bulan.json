@@ -5,26 +5,14 @@
   },
   {
     "o": "const month=ov.querySelector(\"#obMonth\").value;if(!/^\\d{4}-\\d{2}$/.test(month))throw Error(\"Pilih bulan acuan terlebih dahulu.\");const months=Number(ov.querySelector(\"#obMonths\").value),safe=ov.querySelector(\"#obSafety\").checked;const start=new Date(month+\"-01T00:00:00\");start.setMonth(start.getMonth()-2);const end=new Date(month+\"-01T00:00:00\");end.setMonth(end.getMonth()+1);end.setDate(0);end.setHours(23,59,59,999);",
-    "n": "const fromMonth=ov.querySelector(\"#obFrom\").value,toMonth=ov.querySelector(\"#obTo\").value;if(!/^\\d{4}-\\d{2}$/.test(fromMonth)||!/^\\d{4}-\\d{2}$/.test(toMonth)||fromMonth>toMonth)throw Error(\"Pilih rentang Dari–Sampai yang benar.\");const month=toMonth,months=Number(ov.querySelector(\"#obMonths\").value),safe=ov.querySelector(\"#obSafety\").checked;const [fy,fm]=fromMonth.split(\"-\").map(Number),[ty,tm]=toMonth.split(\"-\").map(Number);const start=new Date(fy,fm-1,1),endExclusive=new Date(ty,tm,1),days=Math.max(1,Math.round((endExclusive-start)/86400000)),rangeMonths=(ty-fy)*12+tm-fm+1;"
+    "n": "const fromMonth=ov.querySelector(\"#obFrom\").value,toMonth=ov.querySelector(\"#obTo\").value;if(!/^\\d{4}-\\d{2}$/.test(fromMonth)||!/^\\d{4}-\\d{2}$/.test(toMonth)||fromMonth>toMonth)throw Error(\"Pilih rentang Dari–Sampai yang benar.\");const month=toMonth,months=Number(ov.querySelector(\"#obMonths\").value),safe=ov.querySelector(\"#obSafety\").checked;const [fy,fm]=fromMonth.split(\"-\").map(Number),[ty,tm]=toMonth.split(\"-\").map(Number);const start=new Date(fy,fm-1,1),endExclusive=new Date(ty,tm,1),end=new Date(endExclusive.getTime()-1),days=Math.max(1,Math.round((endExclusive-start)/86400000)),rangeMonths=(ty-fy)*12+tm-fm+1;"
+  },
+  {
+    "o": "monthly=monthKeys.map(k=>(sales[id]||{})[k]||0),monthSold=(sales[id]||{})[month]||0,sold=monthly.reduce((a,b)=>a+b,0),avg=sold/Math.max(1,observedMonths.size),buffer=safe&&monthSold>0?Math.max(Math.min(min,Math.ceil(avg*months*.25)||1),Math.ceil(avg*.25),1):0,need=monthSold>0?Math.max(0,Math.ceil(avg*months+buffer-stock)):0",
+    "n": "monthly=monthKeys.map(k=>(sales[id]||{})[k]||0),sold=Object.values(sales[id]||{}).reduce((a,b)=>a+b,0),avgDaily=sold/days,avg=avgDaily*30,buffer=safe&&sold>0?Math.ceil(avgDaily*14):0,leadTime=14,targetDays=months*30,rop=Math.ceil(avgDaily*leadTime+buffer),pending=Math.max(0,Number(x.pendingOrder??x.onOrder??x.orderedQty??0)),need=sold>0?Math.max(0,Math.ceil(avgDaily*(leadTime+targetDays)+buffer-stock-pending)):0"
   },
   {
     "o": "return {id,name,stock,monthly,sold,avg,buffer,need,buy:Math.max(0,Number(x.buy)||0)}",
     "n": "return {id,name,stock,monthly,sold,avg,avgDaily,buffer,rop,pending,need,buy:Math.max(0,Number(x.buy)||0)}"
-  },
-  {
-    "o": "Total 3 bln</th>",
-    "n": "Total periode</th>"
-  },
-  {
-    "o": "Terjual 3 bln</th>",
-    "n": "Total terjual</th>"
-  },
-  {
-    "o": "return {id,name,stock,monthly,sold,avg,buffer,need,buy:Math.max(0,Number(x.buy)||0)}",
-    "n": "return {id,name,stock,monthly,sold,avg,avgDaily,buffer,rop,pending,need,buy:Math.max(0,Number(x.buy)||0)}"
-  },
-  {
-    "o": "const monthKeys=[];for(let z=0;z<3;z++){const q=new Date(start);q.setMonth(q.getMonth()+z);monthKeys.push(q.toISOString().slice(0,7))}",
-    "n": "const monthKeys=[];for(let z=0;z<rangeMonths;z++){const q=new Date(Date.UTC(fy,fm-1+z,1));monthKeys.push(q.toISOString().slice(0,7))}"
   }
 ]
