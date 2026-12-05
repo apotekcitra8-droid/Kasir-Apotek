@@ -514,6 +514,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-67-mutasi-stok-terhubung-rentang.json",
       "payload_chars": 2632
+    },
+    {
+      "id": 68,
+      "kind": "patch",
+      "version": "v65-mutasi-stok-semua-tanggal-rentang",
+      "created_at": "2026-12-05",
+      "payload_file": "source-payloads/patch-68-mutasi-stok-semua-tanggal-rentang.json",
+      "payload_chars": 348
     }
   ]
 }
