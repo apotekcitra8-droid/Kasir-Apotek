@@ -538,14 +538,6 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-70-mutasi-stok-kolom-per-tanggal.json",
       "payload_chars": 8263
-    },
-    {
-      "id": 71,
-      "kind": "patch",
-      "version": "v68-mutasi-stok-excel-kolom-per-tanggal",
-      "created_at": "2026-12-05",
-      "payload_file": "source-payloads/patch-71-mutasi-stok-excel-kolom-per-tanggal.json",
-      "payload_chars": 2107
     }
   ]
 }
