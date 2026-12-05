@@ -522,6 +522,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-68-mutasi-stok-semua-tanggal-rentang.json",
       "payload_chars": 348
+    },
+    {
+      "id": 69,
+      "kind": "patch",
+      "version": "v66-mutasi-stok-rekap-status-terakhir-rentang",
+      "created_at": "2026-12-05",
+      "payload_file": "source-payloads/patch-69-mutasi-stok-rekap-status-terakhir.json",
+      "payload_chars": 1921
     }
   ]
 }
