@@ -1,0 +1,6 @@
+[
+  {
+    "o": "monthly=monthKeys.map(k=>(sales[id]||{})[k]||0),sold=Object.values(sales[id]||{}).reduce((a,b)=>a+b,0),avgDaily=sold/days",
+    "n": "monthly=Array.from({length:rangeMonths},(_,i)=>{const d=new Date(fy,fm-1+i,1);return d.getFullYear()+\"-\"+String(d.getMonth()+1).padStart(2,\"0\")}).map(k=>(sales[id]||{})[k]||0),sold=monthly.reduce((a,b)=>a+b,0),avgDaily=sold/days"
+  }
+]
