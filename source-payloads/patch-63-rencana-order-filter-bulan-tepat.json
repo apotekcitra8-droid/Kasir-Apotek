@@ -1,0 +1,10 @@
+[
+  {
+    "o": "const monthKeys=[];const [selectedYear,selectedMonth]=String(month).split(\"-\").map(Number);for(let z=0;z<3;z++){const q=new Date(Date.UTC(selectedYear,selectedMonth-3+z,1));monthKeys.push(q.toISOString().slice(0,7))}",
+    "n": "const monthKeys=Array.from({length:rangeMonths},(_,i)=>{const q=new Date(fy,fm-1+i,1);return q.getFullYear()+\"-\"+String(q.getMonth()+1).padStart(2,\"0\")})"
+  },
+  {
+    "o": "const sales={};for(const rec of tx){const d=rec.data||{};if(!d.date)continue;const dt=new Date(d.date+\"T12:00:00\");if(isNaN(dt)||dt<start||dt>end)continue;const mk=String(d.date).slice(0,7);for(const it of (Array.isArray(d.items)?d.items:[])){",
+    "n": "const sales={};for(const rec of tx){const d=rec.data||{};if(!d.date)continue;const mk=String(d.date).slice(0,7);if(!/^\\d{4}-\\d{2}$/.test(mk)||mk<fromMonth||mk>toMonth)continue;for(const it of (Array.isArray(d.items)?d.items:[])){"
+  }
+]
