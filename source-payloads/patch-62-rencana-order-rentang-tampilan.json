@@ -1,0 +1,22 @@
+[
+  {
+    "o": "return {id,name,stock,monthly,sold,avg,buffer,need,buy:Math.max(0,Number(x.buy)||0)}",
+    "n": "return {id,name,stock,monthly,sold,avg,avgDaily,buffer,rop,pending,need,buy:Math.max(0,Number(x.buy)||0)}"
+  },
+  {
+    "o": "Total 3 bln</th>",
+    "n": "Total periode</th>"
+  },
+  {
+    "o": "Terjual 3 bln</th>",
+    "n": "Total terjual</th>"
+  },
+  {
+    "o": "dari 3 bulan yang diperiksa",
+    "n": "dari \" + rangeMonths + \" bulan yang dipilih (\" + fromMonth + \" sampai \" + toMonth + \")"
+  },
+  {
+    "o": "[\"Produk\",\"Stok saat ini\",\"Perkiraan sisa stok setelah penjualan\",...monthKeys,\"Total terjual 3 bulan\",\"Stok pengaman\",\"Jumlah order\",\"Estimasi biaya (Rp)\"],...rows.map(x=>[x.name,x.stock,Math.max(0,x.stock-Math.ceil(x.avg*months)),...x.monthly,x.sold,x.buffer,x.need,x.buy*x.need])",
+    "n": "[\"Produk\",\"Stok saat ini\",\"Sisa stok setelah target\",\"Rata-rata harian\",\"Lead time (hari)\",\"ROP\",\"Pesanan belum datang\",...monthKeys,\"Total terjual periode\",\"Stok pengaman\",\"Jumlah order\",\"Estimasi biaya (Rp)\"],...rows.map(x=>[x.name,x.stock,Math.max(0,x.stock-Math.ceil(x.avgDaily*months*30)),x.avgDaily,14,x.rop,x.pending,...x.monthly,x.sold,x.buffer,x.need,x.buy*x.need])"
+  }
+]
