@@ -4,10 +4,6 @@
     "n": "for(let z=0;z<2;z++){const q=new Date(Date.UTC(selectedYear,selectedMonth-2+z,1))"
   },
   {
-    "o": "const rows=pr.map(rec=>{",
-    "n": "const rows=pr.map(rec=>{"
-  },
-  {
     "o": "avg=sold/Math.max(1,observedMonths.size)",
     "n": "avg=sold/2"
   },
