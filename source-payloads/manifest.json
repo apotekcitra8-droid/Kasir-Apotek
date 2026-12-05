@@ -546,14 +546,6 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-71-mutasi-stok-excel-kolom-per-tanggal.json",
       "payload_chars": 2088
-    },
-    {
-      "id": 72,
-      "kind": "patch",
-      "version": "v69-tanya-ai-katalog",
-      "created_at": "2026-12-06",
-      "payload_file": "source-payloads/patch-72-tanya-ai-katalog.json",
-      "payload_chars": 9431
     }
   ]
 }
