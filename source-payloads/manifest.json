@@ -465,7 +465,7 @@
       "version": "v58-rencana-order-14-hari",
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-61-rencana-order-14-hari.json",
-      "payload_chars": 808
+      "payload_chars": 764
     }
   ]
 }
