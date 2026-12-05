@@ -1,0 +1,10 @@
+[
+  {
+    "o": "sold=monthly.reduce((a,b)=>a+b,0),avg=sold/3",
+    "n": "sold=monthly.reduce((a,b)=>a+b,0),avg=sold/2"
+  },
+  {
+    "o": "buffer=safe?Math.max(min,Math.ceil(avg*.25),avg>0?1:0):0",
+    "n": "buffer=safe?Math.ceil(avg/30*14):0"
+  }
+]
