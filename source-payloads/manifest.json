@@ -465,7 +465,7 @@
       "version": "v58-rencana-order-rentang-bulan",
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-61-rencana-order-rentang-bulan.json",
-      "payload_chars": 1653
+      "payload_chars": 1876
     }
   ]
 }
