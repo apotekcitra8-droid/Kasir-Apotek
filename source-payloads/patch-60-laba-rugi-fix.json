@@ -1,0 +1,6 @@
+[
+  {
+    "o": "peng=db.expenses.filter(x=>lrIn(x,a,b)).reduce((s,x)=>s+(+x.amt||0),0)+D.reduce((s,r)=>s+(+r.peng||0),0),beli=",
+    "n": "peng=(()=>{const E=new Map();db.expenses.filter(x=>lrIn(x,a,b)).forEach(x=>E.set(x.date,(E.get(x.date)||0)+(+x.amt||0)));const days=new Set([...D.map(r=>r.date),...E.keys()]);return [...days].reduce((s,d)=>s+(E.has(d)?E.get(d):D.filter(r=>r.date===d).reduce((z,r)=>z+(+r.peng||0),0)),0)})(),beli="
+  }
+]
