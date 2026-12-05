@@ -482,6 +482,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-63-rencana-order-riwayat-transaksi.json",
       "payload_chars": 1155
+    },
+    {
+      "id": 64,
+      "kind": "patch",
+      "version": "v61-mutasi-stok-checklist",
+      "created_at": "2026-12-05",
+      "payload_file": "source-payloads/patch-64-mutasi-stok-checklist.json",
+      "payload_chars": 0
     }
   ]
 }
