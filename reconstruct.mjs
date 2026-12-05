@@ -90,6 +90,80 @@ if (!html.includes('id="kasir-apotek-auto-daily-backup"')) {
   html = html.replace("</body>", autoBackupScript + "</body>");
 }
 
+const floatingGroupScript = `<script id="kasir-apotek-floating-feature-group">
+(() => {
+  if (window.__kasirFloatingFeatureGroup) return;
+  window.__kasirFloatingFeatureGroup = true;
+  const labels = [
+    ["Mutasi Stok", /Mutasi\\s+Stok/i],
+    ["Rencana Order per Kategori", /Rencana\\s+Order\\s+per\\s+Kategori/i],
+    ["Rencana Order", /Rencana\\s+Order/i],
+    ["Tanya Gemini", /Tanya\\s+Gemini/i]
+  ];
+  const launcher = document.createElement("button");
+  launcher.type = "button";
+  launcher.textContent = "☰ Fitur";
+  launcher.setAttribute("aria-label", "Buka kelompok fitur");
+  launcher.style.cssText = "position:fixed!important;right:16px!important;bottom:104px!important;z-index:2147483646!important;border:0!important;border-radius:24px!important;padding:13px 19px!important;background:#075f50!important;color:#fff!important;font-weight:700!important;font-size:15px!important;box-shadow:0 4px 14px #0005!important;cursor:pointer!important";
+  const panel = document.createElement("div");
+  panel.id = "kasir-apotek-floating-feature-panel";
+  panel.style.cssText = "display:none;position:fixed!important;right:16px!important;bottom:160px!important;z-index:2147483646!important;max-width:min(90vw,320px)!important;max-height:65vh!important;overflow:auto!important;padding:12px!important;gap:9px!important;flex-direction:column!important;background:#fff!important;border:1px solid #dbe4e2!important;border-radius:16px!important;box-shadow:0 8px 28px #0004!important";
+  const header = document.createElement("div");
+  header.style.cssText = "display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;font:700 15px Arial,sans-serif!important;color:#153b35!important";
+  header.innerHTML = "<span>Menu Fitur</span>";
+  const close = document.createElement("button");
+  close.type = "button"; close.textContent = "×"; close.setAttribute("aria-label","Tutup kelompok fitur");
+  close.style.cssText = "border:0!important;background:#eef2f1!important;border-radius:50%!important;width:32px!important;height:32px!important;font-size:22px!important;color:#243b36!important;cursor:pointer!important";
+  close.addEventListener("click", () => { panel.style.setProperty("display","none","important"); });
+  header.appendChild(close);
+  panel.appendChild(header);
+  const entries = new Map();
+  function styleFeatureButton(button) {
+    button.style.setProperty("position","static","important");
+    button.style.setProperty("inset","auto","important");
+    button.style.setProperty("display","block","important");
+    button.style.setProperty("visibility","visible","important");
+    button.style.setProperty("opacity","1","important");
+    button.style.setProperty("pointer-events","auto","important");
+    button.style.setProperty("width","100%","important");
+    button.style.setProperty("max-width","100%","important");
+    button.style.setProperty("margin","0","important");
+    button.style.setProperty("box-sizing","border-box","important");
+    button.style.setProperty("text-align","left","important");
+    button.style.setProperty("white-space","normal","important");
+    button.style.setProperty("box-shadow","none","important");
+  }
+  function collect() {
+    const candidates = document.querySelectorAll("button,a,[role='button']");
+    for (const node of candidates) {
+      if (node === launcher || panel.contains(node) || node.dataset.kasirGrouped === "1") continue;
+      const label = (node.innerText || node.textContent || "").replace(/\\s+/g," ").trim();
+      if (!label) continue;
+      const match = labels.find(([name, re]) => re.test(label));
+      if (!match || entries.has(match[0])) continue;
+      node.dataset.kasirGrouped = "1";
+      styleFeatureButton(node);
+      panel.appendChild(node);
+      entries.set(match[0], node);
+    }
+  }
+  launcher.addEventListener("click", () => {
+    collect();
+    panel.style.setProperty("display", panel.style.display === "flex" ? "none" : "flex", "important");
+  });
+  document.body.appendChild(launcher);
+  document.body.appendChild(panel);
+  collect();
+  const observer = new MutationObserver(() => collect());
+  observer.observe(document.body, {childList:true,subtree:true});
+  setInterval(collect, 1200);
+})();
+</script>`;
+if (!html.includes('id="kasir-apotek-floating-feature-group"')) {
+  if (!html.includes("</body>")) throw new Error("Penutup body tidak ditemukan; kelompok tombol tidak disisipkan.");
+  html = html.replace("</body>", floatingGroupScript + "</body>");
+}
+
 const out = join(root, "dist", "index.html");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html, "utf8");
