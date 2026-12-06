@@ -170,6 +170,25 @@ if (!html.includes('id="kasir-apotek-tanya-ai"')) {
   html = html.replace("</body>", tanyaAiScript + "</body>");
 }
 
+const removeTanyaGeminiScript = `<script id="kasir-apotek-remove-tanya-gemini">
+(() => {
+  const removeGemini = () => {
+    for (const node of document.querySelectorAll("button,a,[role='button']")) {
+      const label = (node.innerText || node.textContent || "").replace(/\\s+/g, " ").trim();
+      if (/^([💬✨🤖🧠]?\\s*)?tanya\\s+gemini$/i.test(label)) node.remove();
+    }
+  };
+  removeGemini();
+  const observer = new MutationObserver(removeGemini);
+  observer.observe(document.documentElement, {childList:true, subtree:true});
+  setTimeout(() => observer.disconnect(), 15000);
+})();
+</script>`;
+if (!html.includes('id="kasir-apotek-remove-tanya-gemini"')) {
+  if (!html.includes("</body>")) throw new Error("Penutup body tidak ditemukan; tombol Tanya Gemini tidak diubah.");
+  html = html.replace("</body>", removeTanyaGeminiScript + "</body>");
+}
+
 const out = join(root, "dist", "index.html");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html, "utf8");
