@@ -35,8 +35,30 @@ function search(){const q=norm($("search").value);const list=products.filter(p=>
 async function load(){const t=token();if(!t){$("status").textContent="Silakan masuk/login ke aplikasi Kasir Apotek pada alamat yang sama, lalu muat ulang halaman ini. Sesi login tidak ditemukan di browser.";return}$("status").textContent="Mengambil seluruh data produk obat dari Supabase (baca-saja)...";$("results").replaceChildren();try{products=await readAll(t);shown=0;render(products);$("status").textContent="Berhasil memuat "+products.length+" produk kategori Obat dari katalog Supabase. Pencarian menampilkan semua varian yang cocok; stok hanya dibaca."}catch(e){$("status").textContent="Katalog belum berhasil dimuat: "+(e.message||e)+". Pastikan Anda login dan memiliki izin membaca katalog."}}
 function refs(q){const box=$("refs");box.replaceChildren();if(!q)return;const terms=[["BPOM",q+" obat informasi produk site:cekbpom.pom.go.id"],["Leaflet resmi",q+" leaflet resmi komposisi dosis aturan pakai"],["Kemenkes",q+" informasi obat site:kemkes.go.id"]];for(const [label,term] of terms){const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener noreferrer";a.href="https://www.google.com/search?q="+encodeURIComponent(term);a.textContent="Cari "+label;box.append(a)}}
 $("searchBtn").addEventListener("click",search);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});$("more").addEventListener("click",()=>{const q=norm($("search").value);const list=products.filter(p=>!q||norm([p.name,p.bc,p.cat,p.unit].join(" ")).includes(q)).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"id"));render(list,true)});$("reload").addEventListener("click",load);
-$("functionBtn").addEventListener("click",()=>{const q=$("indication").value.trim();if(!q){$("status").textContent="Tuliskan keluhan atau fungsi obat terlebih dahulu.";return}refs(q);const a=document.createElement("a");a.href="https://www.google.com/search?q="+encodeURIComponent(q+" obat pilihan terapi pedoman resmi Indonesia");a.target="_blank";a.rel="noopener noreferrer";a.click();$("status").textContent="Pencarian fungsi obat membuka referensi web untuk ditinjau. Katalog lokal belum memiliki kolom indikasi/kegunaan, jadi hasil berdasarkan fungsi belum dapat dipastikan otomatis."});
+const FUNCTION_RULES=[
+{label:"Demam / penurun panas",test:/demam|panas|penurun panas|suhu badan/i,match:/paracetamol|parasetamol|sanmol|tempra|panadol|bodrexin demam|dumin|sumagesic|salesmol|fasgo|apetic|contrexyn|ibuprofen|proris/i},
+{label:"Nyeri / sakit kepala",test:/sakit kepala|pusing|nyeri|analgesik|pegal/i,match:/paracetamol|parasetamol|sanmol|tempra|panadol|bodrex|dumin|sumagesic|salesmol|ibuprofen|proris/i},
+{label:"Alergi / bersin-gatal",test:/alergi|gatal|bersin|biduran|rhinitis/i,match:/cetirizine|cetirizin|loratadine|loratadin|desloratadine|incidal|alerzin|lerzin|prosix|trisela/i},
+{label:"Flu / pilek",test:/flu|pilek|hidung tersumbat|selesma/i,match:/flu|pilek|procold|mixagrip|decolgen|bodrex flu|hufagrip|obat flu/i},
+{label:"Batuk kering",test:/batuk kering|batuk tidak berdahak|batuk tanpa dahak/i,match:/antitussive|antitusif|siladex merah|woods merah|obh combi antitussive|dmp|dextromethorphan|dekstrometorfan/i},
+{label:"Batuk berdahak",test:/batuk berdahak|dahak|susah mengeluarkan dahak|pengencer dahak/i,match:/expectorant|ekspektoran|ambroxol|ambroksol|guaifenesin|gliseril|bromhexine|bromheksin|bisolvon|woods biru|obh combi batuk berdahak|mucos/i}
+];
+function searchByFunction(){
+ const q=$("indication").value.trim();if(!q){$("status").textContent="Tuliskan fungsi atau keluhan, misalnya demam, batuk kering, batuk berdahak, alergi, atau flu.";return}
+ const rule=FUNCTION_RULES.find(r=>r.test.test(q));
+ if(!rule){$("results").innerHTML='<div class="empty">Fungsi ini belum memiliki pemetaan katalog yang terverifikasi. Coba demam, sakit kepala, alergi, flu/pilek, batuk kering, atau batuk berdahak.</div>';$("more").style.display="none";$("status").textContent="Belum ada pemetaan yang aman untuk kata kunci tersebut. Produk tidak ditebak.";return}
+ const adult=/dewasa/i.test(q),child=/anak|bayi/i.test(q);
+ let list=products.filter(p=>rule.match.test(String(p.name||"")));
+ if(adult)list=list.filter(p=>!/(obat anak|\banak\b|\bbayi\b|\bkids\b|drops)/i.test(String(p.cat||"")+" "+String(p.name||"")));
+ if(child)list=list.filter(p=>/(obat anak|\banak\b|\bbayi\b|\bkids\b|drops)/i.test(String(p.cat||"")+" "+String(p.name||"")));
+ list.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"id"));
+ shown=0;render(list);
+ $("status").textContent="Fungsi terdeteksi: "+rule.label+". Ditemukan "+list.length+" produk katalog yang namanya cocok dari "+products.length+" produk obat. "+(adult?"Filter dewasa diterapkan. ":child?"Filter produk anak diterapkan. ":"")+"Semua varian ditampilkan termasuk stok kosong; hasil perlu diverifikasi apoteker berdasarkan kandungan dan komposisi.";
+ if(list.length===0)$("results").innerHTML='<div class="empty">Belum ada produk yang cocok di katalog untuk fungsi ini. Tidak menampilkan obat yang tidak relevan.</div>';
+}
 $("search").addEventListener("input",()=>{if(products.length)search()});
+$("functionBtn").addEventListener("click",searchByFunction);
+$("indication").addEventListener("keydown",e=>{if(e.key==="Enter")searchByFunction()});
 load();
 })();
 </script></body></html>
