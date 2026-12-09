@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,7 +26,8 @@ for (const item of manifest.versions.filter(v => v.kind === "patch").sort((a,b) 
     applied++;
   }
 }
-const out = join(root, "dist", "index.html");
-mkdirSync(dirname(out), { recursive: true });
-writeFileSync(out, html, "utf8");
-console.log(`Wrote dist/index.html; applied ${applied} replacements from ${manifest.versions.filter(v => v.kind === "patch").length} patch records.`);
+const outDir = join(root, "dist");
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "index.html"), html, "utf8");
+copyFileSync(join(root, "tanya-ai-preview.html"), join(outDir, "tanya-ai-preview.html"));
+console.log(`Wrote dist/index.html and dist/tanya-ai-preview.html; applied ${applied} replacements from ${manifest.versions.filter(v => v.kind === "patch").length} patch records.`);
