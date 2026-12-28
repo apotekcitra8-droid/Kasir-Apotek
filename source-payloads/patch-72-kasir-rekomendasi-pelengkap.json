@@ -4,7 +4,7 @@
     "n": "function vCrossSell(){\n const inCart=new Set(cart.map(i=>String(i.id))),qtyInCart=new Map(cart.map(i=>[String(i.id),Number(i.qty)||0])),stats=new Map();\n if(!cart.length)return \"\";\n for(const tx of db.tx||[]){const items=Array.isArray(tx.items)?tx.items:[],ids=new Set(items.map(i=>String(i.pid??i.id??\"\")));if(!cart.some(i=>ids.has(String(i.id))))continue;for(const it of items){const id=String(it.pid??it.id??\"\");if(!id||inCart.has(id))continue;const s=stats.get(id)||{count:0,qty:0};s.count++;s.qty+=Number(it.qty)||0;stats.set(id,s)}}\n const rec=[...stats.entries()].map(([id,s])=>({p:db.products.find(p=>String(p.id)===id),...s})).filter(x=>x.p&&Number(x.p.stock||0)-(qtyInCart.get(String(x.p.id))||0)>0).sort((a,b)=>b.count-a.count||b.qty-a.qty).slice(0,4);\n if(!rec.length)return \"\";\n return '<div class=\"card\" style=\"margin-top:12px;border:1px solid var(--bd)\"><div class=\"row sp\"><b>🛍️ Sering dibeli bersama</b><span class=\"mut\" style=\"font-size:11px\">Berdasarkan transaksi sebelumnya</span></div>'+rec.map(x=>'<div class=\"row sp item\"><div style=\"min-width:0;flex:1\"><b>'+esc(x.p.name)+'</b><div class=\"mut\">'+rp(x.p.sell)+' · Stok '+x.p.stock+'</div></div><button class=\"p\" data-add=\"'+x.p.id+'\">Tambah</button></div>').join('')+'</div>';\n}\nfunction vKasir(){"
   },
   {
-    "o": "return `<div class=\\\"row sp\\\" style=\\\"flex-wrap:wrap;margin-bottom:12px\\\">",
-    "n": "return `${cart.length?vCrossSell():\"\"}<div class=\\\"row sp\\\" style=\\\"flex-wrap:wrap;margin-bottom:12px\\\">"
+    "o": "function vKasir(){",
+    "n": "function vKasir(){"
   }
 ]
