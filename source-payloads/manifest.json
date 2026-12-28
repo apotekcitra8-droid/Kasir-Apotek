@@ -546,6 +546,14 @@
       "created_at": "2026-12-05",
       "payload_file": "source-payloads/patch-71-mutasi-stok-excel-kolom-per-tanggal.json",
       "payload_chars": 2088
+    },
+    {
+      "id": 72,
+      "kind": "patch",
+      "version": "v69-kasir-rekomendasi-pelengkap",
+      "created_at": "2026-12-28",
+      "payload_file": "source-payloads/patch-72-kasir-rekomendasi-pelengkap.json",
+      "payload_chars": 1509
     }
   ]
 }
